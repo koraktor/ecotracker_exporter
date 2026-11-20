@@ -88,7 +88,7 @@ func (m metrics) Collect(ch chan<- prometheus.Metric) {
 	if error != nil {
 		collectorLog.Errorf("Error fetching power data: %s", error)
 
-		ch <- prometheus.MustNewConstMetric(m.up, prometheus.GaugeValue, 0)
+		ch <- prometheus.MustNewConstMetric(m.up, prometheus.GaugeValue, 0, *host)
 
 		return
 	}
