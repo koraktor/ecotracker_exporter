@@ -1,4 +1,4 @@
-FROM golang:1.26-alpine AS builder
+FROM golang:1.27-alpine AS builder
 
 ARG ARCH="amd64"
 ARG OS="linux"
@@ -8,7 +8,7 @@ COPY ./. ./
 RUN go mod tidy
 RUN go build -o /build/${OS}-${ARCH}/ecotracker_exporter .
 
-FROM golang:1.26-alpine
+FROM golang:1.27-alpine
 
 ARG ARCH="amd64"
 ARG OS="linux"
